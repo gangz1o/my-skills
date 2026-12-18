@@ -143,7 +143,10 @@ Follow this exact 9-section executive conversion sequence:
 8. **10-Point Tactical Grid**: Numbered `01`–`10` monospace-indexed grid of specific levers executed.
 9. **Client Proof Marquee + Diagnostic Final CTA**: Infinite logo/result marquee (`marquee`) leading into a decisive action block (*"See Where Your Business Stands. Then Move."*).
 
-## 4. Verification Checklist
+## 4. Deep Typography, Motion & Engineering Reference
+> Read [references/engineering-and-motion.md](./references/engineering-and-motion.md) for the complete EN/ZH Swiss typography contrast scale, one-shot `IntersectionObserver` stagger reveals, citation pulse rules, JSON-LD proof schemas, and production Next.js architecture.
+
+## 5. Verification Checklist
 - [ ] Swiss Vermilion (`#ed0d00`) is strictly reserved for primary CTAs, active citation highlights, and critical markers — never diluted across decorative gradients.
 - [ ] Text red uses AA-compliant `--color-primary-ink: #c91d12` on light surfaces.
 - [ ] Every metric and index (`01`–`10`, `%`, week counters) uses monospace / `tabular-nums`.

@@ -188,7 +188,10 @@ Let visitors drag deal/task cards across columns **or** move them with keyboard 
 6. **Dark "Give This to Your Agent" Bar**: High-contrast charcoal strip with copyable CLI/MCP/prompt snippet.
 7. **Transparent Pricing + Clean FAQ + Grounded Footer**.
 
-## 5. Verification Checklist
+## 5. Deep Typography, Motion & Engineering Reference
+> Read [references/engineering-and-motion.md](./references/engineering-and-motion.md) for the complete EN/ZH typography scale & Zero-CLS loading, full 9-keyframe tactile motion library, `setPointerCapture` chart scrubbing, accessible keyboard Kanban state machine, and zero-bloat project directory architecture.
+
+## 6. Verification Checklist
 - [ ] Warm paper `#f8f6f2` + charcoal `#1b1915` + warm-brown shadows verified (no pure `#000` or generic blue/purple AI gradients).
 - [ ] Header transitions cleanly from full-width flat bar to `1060px` frosted glass pill on scroll.
 - [ ] Hero sandbox auto-plays cleanly, stops immediately on first human touch/key/wheel, and remains genuinely usable across multiple tabs/views.

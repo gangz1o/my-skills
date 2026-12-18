@@ -290,7 +290,10 @@ Build operational admin consoles and SaaS dashboards that feel like bespoke, cal
 3. **Zero-Jitter Loading & Optimistic Actions**: Use subtle warm skeleton bars matching exact row heights, optimistic toggles for status changes, and non-blocking bottom-right toast confirmations.
 4. **Responsive Collapse**: Below `1024px`, convert the icon rail into a bottom tab bar or top hamburger drawer, stack KPI grids to `2×2`, and wrap wide tables in horizontal scroll containers with a sticky first column.
 
-## 4. Verification Checklist
+## 4. Deep Typography, Motion & Engineering Reference
+> Read [references/engineering-and-motion.md](./references/engineering-and-motion.md) for the complete EN/ZH operational typography & `next/font` setup, sub-220ms workspace micro-motion & skeleton CSS, URL-synced inspector drawer & filter architecture, optimistic rollback patterns, and responsive breakpoints.
+
+## 5. Verification Checklist
 - [ ] Clear 3-tier neutral contrast (`--shell` → `--canvas` → `--well` → `--card`) without ugly default borders on every element.
 - [ ] Every numeric metric, ID, timestamp, and currency column uses `font-variant-numeric: tabular-nums` (and right alignment in tables).
 - [ ] Status badges use low-saturation wash backgrounds + AA-contrast dark text (never glaring neon fills).

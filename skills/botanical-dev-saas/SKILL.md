@@ -150,7 +150,10 @@ Duplicate the list items once (`aria-hidden="true"` on the second copy) and tran
 6. **Zero-Friction Integrations Strip**: *"Works with the tools you already use. Nothing new to learn."* + horizontal `mq` marquee.
 7. **Direct Try-It CTA Band**: Mint gradient band (`--g0` → `--g1`) echoing the hero headline.
 
-## 4. Verification Checklist
+## 4. Deep Typography, Motion & Engineering Reference
+> Read [references/engineering-and-motion.md](./references/engineering-and-motion.md) for the complete EN/ZH `Plus Jakarta Sans` + `Inter` + `Geist Mono` type scale, synchronized `@property` CSS clock recipes, Mega-Menu hover-intent & keyboard focus management, and production Next.js architecture.
+
+## 5. Verification Checklist
 - [ ] All grays and hairlines derive from forest ink `#13261b` with alpha transparency (zero cold generic Tailwind gray clashes).
 - [ ] `Plus Jakarta Sans` (display) + `Inter` (body) + `Geist Mono` (code/metrics/timestamps) properly paired.
 - [ ] Vertical `feed` and horizontal `mq` tracks pause on hover and stop under `prefers-reduced-motion: reduce`.

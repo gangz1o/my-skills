@@ -167,7 +167,10 @@ Drive looping product mini-illustrations (cards swapping, badges pulsing, match 
 5. **Interactive "How the Engine Works" Bento**: Choreographed `--T: 10s` CSS micro-illustrations in each card.
 6. **Honest Pricing + Matching Proof + FAQ + Warm Final CTA**.
 
-## 4. Verification Checklist
+## 4. Deep Typography, Motion & Engineering Reference
+> Read [references/engineering-and-motion.md](./references/engineering-and-motion.md) for the complete EN/ZH `Archivo` + `Figtree` type scale, accessible `SplitHeading` React helper, `--T: 10s` pure-CSS diorama choreography with off-screen pause observer, `atan2()` fallback, and Next.js project architecture.
+
+## 5. Verification Checklist
 - [ ] `Archivo` + `Figtree` loaded via `next/font` / WOFF2 (no default system fallback).
 - [ ] Every split-character heading includes `aria-label` (with `aria-hidden="true"` on inner spans) so accessibility and copy-paste stay clean.
 - [ ] Tilted cards reset `--rot: 0deg` and remove horizontal margins on `< 768px` mobile viewports.

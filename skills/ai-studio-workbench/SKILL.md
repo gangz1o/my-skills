@@ -241,7 +241,10 @@ Design complex AI-powered applications that feel **effortless and approachable w
 3. **Transparent Extraction Review (Document / Invoice AI)**: Whenever AI parses uploaded files (PDFs, receipts, CSVs), render the source file on the left and editable extracted fields on the right with subtle confidence pills — never make AI output a black box.
 4. **Responsive Collapse**: Below `1180px`, collapse the left sidebar into a slide-over drawer; below `860px`, replace the 2-column split with a top segmented switcher (`Configure` | `Preview`).
 
-## 4. Verification Checklist
+## 4. Deep Typography, Motion & Engineering Reference
+> Read [references/engineering-and-motion.md](./references/engineering-and-motion.md) for the complete EN/ZH studio typography scale, CSS Grid `0fr -> 1fr` step accordions, streaming caret & AI shimmer keyframes, non-destructive `versions[]` + `AbortController` SSE state machine, and 3-pane project architecture.
+
+## 5. Verification Checklist
 - [ ] Left control column and right preview canvas scroll independently (`min-height: 0; overflow-y: auto`) without whole-page layout jank.
 - [ ] Numbered step headers (`01`, `02`), `3×3` source card picker, and `Build / Chat` mode toggle keep complexity structured.
 - [ ] Version counter (`v1/N`) and character/token counts use monospace `tabular-nums`.

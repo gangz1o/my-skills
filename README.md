@@ -72,17 +72,23 @@ my-skills/
     │       ├── section-patterns-and-copy.md
     │       └── geo-seo-analytics-and-responsive.md
     ├── tactile-playable-saas/
-    │   └── SKILL.md
+    │   ├── SKILL.md
+    │   └── references/engineering-and-motion.md
     ├── playful-sticker-editorial/
-    │   └── SKILL.md
+    │   ├── SKILL.md
+    │   └── references/engineering-and-motion.md
     ├── botanical-dev-saas/
-    │   └── SKILL.md
+    │   ├── SKILL.md
+    │   └── references/engineering-and-motion.md
     ├── swiss-authority-agency/
-    │   └── SKILL.md
+    │   ├── SKILL.md
+    │   └── references/engineering-and-motion.md
     ├── craft-admin-workspace/
-    │   └── SKILL.md
+    │   ├── SKILL.md
+    │   └── references/engineering-and-motion.md
     └── ai-studio-workbench/
-        └── SKILL.md
+        ├── SKILL.md
+        └── references/engineering-and-motion.md
 ```
 
 ## License
