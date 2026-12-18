@@ -81,10 +81,11 @@ src/
 ```
 
 ### Engineering Guardrails
-1. **URL as Source of Truth for Filters**: Persist search query, active tab, status filter, date range, sort column, and selected drawer item in `URLSearchParams` so refreshes and shared links preserve exact workspace state.
-2. **Optimistic UI with Rollback**: Status transitions (e.g., *Pending → Approved*, moving a Kanban card) update local state immediately with a `.badge-pop` micro-feedback and revert cleanly with a clear error toast if the API fails.
-3. **Zero-Jank Virtualization**: For tables > 200 rows, virtualize rows (e.g., `@tanstack/react-virtual`) while keeping fixed row heights (`48px`) and sticky column headers.
-4. **Responsive Breakpoints**:
+1. **URL as Source of Truth for Filters & Deep Links**: Persist search query, active tab, status filter, date range, sort column, and selected drawer item in `URLSearchParams` so refreshes and shared links preserve exact workspace state. **Important**: Capture the initial `?item=` param in a `ref` before mount and hold off on writing/deleting it from the URL until async list data has finished loading and restored the drawer, otherwise initial render with `selected === null` will strip deep-link query params.
+2. **Single-Layer GPU Motion (No Duplicate Transform Drivers)**: When using Headless UI `<Transition>` or Framer Motion on drawers/modals, do not also attach a CSS `@keyframes` animation that mutates `transform` on the same element; keep sticky headers at light `backdrop-filter: blur(6px)` with `96%` opacity to avoid scroll jank over `<canvas>` charts.
+3. **Optimistic UI with Rollback**: Status transitions (e.g., *Pending → Approved*, moving a Kanban card) update local state immediately with a `.badge-pop` micro-feedback and revert cleanly with a clear error toast if the API fails.
+4. **Zero-Jank Virtualization**: For tables > 200 rows, virtualize rows (e.g., `@tanstack/react-virtual`) while keeping fixed row heights (`48px`) and sticky column headers.
+5. **Responsive Breakpoints**:
    - `<= 1279px`: KPI strip wraps to `2×2`; swimlanes scroll horizontally with `scroll-snap-type: x proximity`.
    - `<= 1023px`: Collapse left floating icon rail into top header menu trigger; inspector drawer expands to full-width sheet (`100vw`).
    - `<= 767px`: Stack filter toolbar controls cleanly; pin table first column sticky on horizontal scroll.

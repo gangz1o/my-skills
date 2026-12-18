@@ -3,9 +3,10 @@ name: craft-admin-workspace
 description: >-
   Build calm, Apple/Linear-grade admin dashboards, operational portals, and B2B SaaS workspaces
   (distilled from AYTalent, Irth Studio, and AY Inbox). Eliminates generic heavy-bordered admin
-  templates using nested neutral-canvas elevation, floating icon rails, pill sub-navigation,
-  low-saturation 6-hue semantic badges, tabular-nums tables/KPIs, and accessible kanban/swimlanes.
-  Use when building admin consoles, back-office dashboards, CRM/ops portals, or multi-tenant panels.
+  templates and muddy grey boxes using airy cloud-canvas + pure-white elevated cards, floating icon
+  rails, pill sub-navigation, low-saturation 6-hue semantic badges, tabular-nums tables/KPIs, and
+  accessible kanban/swimlanes. Use when building admin consoles, back-office dashboards, CRM/ops
+  portals, or multi-tenant panels.
 ---
 
 # Craft Admin Workspace
@@ -14,72 +15,95 @@ Build operational admin consoles and SaaS dashboards that feel like bespoke, cal
 
 ## Core Aesthetic & Anti-Bloat Rules
 
-1. **Nested Neutral Elevation (Zero Heavy Borders / Muddy Shadows)**:
-   Never stack `1px solid #d1d5db` boxes everywhere on pure white. Establish a **3-tier tonal hierarchy** with ultra-subtle neutral shifts:
-   - **Tier 0 (App Shell)**: Soft warm/cool neutral `#f3f3f1` (or `#f6f4f0`).
-   - **Tier 1 (Main Workspace Canvas)**: Pure `#ffffff` rounded container (`border-radius: 20px–24px`, hairline `1px solid rgb(27 25 21 / 0.06)`).
-   - **Tier 2 (Recessed Content Wells / Swimlanes / KPI Tiles)**: Soft recessed tint `#f6f5f2` (`border-radius: 12px–16px`), housing crisp `#ffffff` interactive item cards (`border-radius: 10px`, micro-shadow `0 1px 2px rgb(43 31 18 / 0.06)`).
+1. **Crisp Neutral Elevation (Airy Cloud Canvas + Pure-White Elevated Cards — Zero Muddy Grey Boxes)**:
+   Never stack harsh `1px solid #d1d5db` boxes everywhere, and **never invert elevation by painting large KPI tiles or chart panels with dingy warm-grey (`#f6f5f1`) on top of pure white (`#ffffff`)** — inverted grey blocks look sunken and muddy (especially alongside colorful product/platform icons or on narrow viewports). Establish a **crisp light-on-mist hierarchy**:
+   - **Tier 0 (Workspace Canvas `--shell`)**: Airy, zero-cast cool-neutral cloud mist `#f7f8fa` (dark mode `#0b0d10`) — consistent across desktop, tablet, and mobile.
+   - **Tier 1 (Elevated Chrome & Content Cards `--card` / `--canvas`)**: Pure crisp `#ffffff` (dark mode `#13161b`) for floating icon rails, sticky context bars, KPI cards, chart panels, tables, and drawers, edged with ultra-fine hairlines (`1px solid rgb(15 23 42 / 0.075)`) and whisper-light shadows (`0 1px 2px rgb(15 23 42 / 0.04)`).
+   - **Tier 2 (Small Recessed Chrome `--well`)**: Clean cool-neutral `#f2f4f7` (dark mode `#1a1e25`) reserved **strictly for small UI pockets** — segmented control tracks, input wells, table hover rows, code blocks, and Kanban column troughs that house crisp `#ffffff` item cards.
 2. **Replace Bloated 240px Dark Sidebars with Modern Navigation Shells**:
    Choose one of two clean shells based on navigation depth:
-   - **Floating Icon Rail + Top Pill Sub-Nav** *(best for <= 6 top domains)*: A detached `56px` floating white pill rail on the left (primary icons top, settings/avatar bottom) + a crisp top context bar (`Section / [Pill Tab 1] [Pill Tab 2] [Active Pill]`) with search capsule on the right.
+   - **Floating Icon Rail + Top Pill Sub-Nav** *(best for <= 6 top domains)*: A detached `56px` floating pure-white pill rail on the left (primary icons top, utilities/avatar bottom) + a floating pure-white top context bar (`Section / [Pill Tab 1] [Pill Tab 2] [Active Pill]`) with a `⌘K` search capsule on the right.
    - **Quiet Editorial Sidebar** *(best for multi-section ops)*: `220px` light neutral rail with understated uppercase group headers (`MAIN`, `WORKSPACE`), clean icon+label rows, and a crisp white elevated pill with hairline stroke for the active item (never loud full-bleed blue bars).
 3. **Quiet Inline Summaries over Loud Rainbow KPI Boxes**:
-   Keep page headers crisp (`32px–36px`, `font-weight: 500`, tight tracking `-0.03em`) with a compact inline status line directly below (`4 This Week · 3 approved · 1 pending · 1 in-review`) or 4 recessed neutral KPI tiles (`--soft` background, `22px` medium `tabular-nums` figures).
+   Keep page headers crisp (`26px–32px`, `font-weight: 500`, tight tracking `-0.03em`) with a compact inline status line directly below (`4 This Week · 3 approved · 1 pending · 1 in-review`) and 4 crisp pure-white KPI cards (`26px` medium `tabular-nums` figures, whisper-light elevation).
 4. **Low-Saturation Semantic Pill Badges**:
-   Never paint entire cards red/green/orange. Restrict status color to compact `20px–24px` pill badges pairing **pastel wash backgrounds with high-contrast dark same-hue text** (AA compliant).
+   Never paint entire cards red/green/orange. Restrict status color to compact `20px–24px` pill badges pairing **clean pastel wash backgrounds with high-contrast dark same-hue text** (AA compliant).
 5. **Quiet Empty States & Keyboard-First Density**:
-   Empty swimlanes/tables stay calm: a soft recessed rounded well with centered muted copy (*"No items yet"*) or CSS `:empty::before` dashed drop zones — never oversized cartoon clipart. Support `Cmd+K` command search, keyboard row navigation, and `tabular-nums` alignment on all numeric/date/currency columns.
+   Empty swimlanes/tables stay calm: a crisp white card with dashed hairline border (`--line-strong`) and centered muted copy (*"No items yet"*) or CSS `:empty::before` drop zones — never oversized cartoon clipart. Support `Cmd+K` command search, `/` search focus, keyboard row navigation (`j`/`k` + `Enter`), and `tabular-nums` alignment on all numeric/date/currency columns.
 
 ---
 
 ## 1. Admin Design Tokens (`:root`)
 
 ```css
-:root {
-  /* 3-Tier Nested Surface Hierarchy (Warm-Neutral Default) */
-  --shell: #f3f2ee;           /* Tier 0: Outer app frame / chrome */
-  --canvas: #ffffff;          /* Tier 1: Main rounded workspace sheet */
-  --well: #f6f5f1;            /* Tier 2: Recessed KPI tiles, kanban columns, filter trays */
-  --well-hover: #eceae3;
-  --card: #ffffff;            /* Tier 3: Draggable / clickable inner cards */
+:root,
+[data-theme="light"] {
+  /* Crisp Cool-Neutral Elevation (Zero Yellow/Muddy Cast) */
+  --shell: #f7f8fa;            /* Tier 0: Airy cloud-mist workspace background */
+  --canvas: #ffffff;           /* Tier 1: Pure-white floating chrome & drawers */
+  --card: #ffffff;             /* Tier 1: Pure-white elevated KPI, chart & table cards */
+  --well: #f2f4f7;             /* Tier 2: Small tracks, inputs, row hover, code blocks */
+  --well-hover: #e7ebf0;
 
-  /* Tinted Ink & Hairlines (Never pure #000 or harsh gray) */
-  --ink: #1b1915;
-  --ink-2: #5e5a51;
-  --quiet: #8a857b;
-  --faint: #aaa59a;
-  --line: rgb(27 25 21 / 0.08);
-  --line-strong: rgb(27 25 21 / 0.16);
+  /* Crisp Slate-Charcoal Ink & Hairlines */
+  --ink: #0f172a;
+  --ink-2: #525866;
+  --quiet: #86909c;
+  --faint: #cbd2dc;
+  --line: rgb(15 23 42 / 0.075);
+  --line-strong: rgb(15 23 42 / 0.14);
 
   /* Single Brand Primary Action (Adapt per product: emerald / ember / indigo / ink) */
-  --brand: #15834d;
-  --brand-hover: #116e40;
-  --brand-wash: #e9f7ee;
-  --brand-ink: #0f6b3e;
+  --brand: #107c4e;
+  --brand-hover: #0d6841;
+  --brand-wash: #ecfdf5;
+  --brand-ink: #047857;
+  --brand-fg: #ffffff;
 
-  /* 6-Hue Low-Saturation Semantic Badge Tokens */
-  --st-ok-bg: #e9f7ee;   --st-ok-tx: #0f6b3e;   /* Approved / Active / Paid */
-  --st-warn-bg: #fff4e0; --st-warn-tx: #8a4b08; /* Pending / Expiring */
+  /* 6-Hue Low-Saturation Semantic Badge Tokens (AA Compliant) */
+  --st-ok-bg: #ecfdf5;   --st-ok-tx: #047857;   /* Approved / Active / Paid */
+  --st-warn-bg: #fffbeb; --st-warn-tx: #b45309; /* Pending / Expiring */
   --st-err-bg: #fef2f2;  --st-err-tx: #b91c1c;  /* Failed / Overdue / Revoked */
-  --st-info-bg: #eef4ff; --st-info-tx: #1e40af; /* Synced / Scheduled */
-  --st-ai-bg: #f3efff;   --st-ai-tx: #5b2db8;   /* In-Review / AI Drafted */
-  --st-mute-bg: #f1eee8; --st-mute-tx: #5e5a51; /* Draft / Archived */
+  --st-info-bg: #eff6ff; --st-info-tx: #1d4ed8; /* Synced / Scheduled */
+  --st-ai-bg: #f5f3ff;   --st-ai-tx: #6d28d9;   /* In-Review / AI / Sandbox */
+  --st-mute-bg: #f3f4f6; --st-mute-tx: #4b5563; /* Draft / Archived */
 
-  /* Subtle Warm Micro-Shadows */
-  --sh-card: 0 1px 2px rgb(43 31 18 / 0.06);
-  --sh-card-hover: 0 6px 14px -8px rgb(43 31 18 / 0.28);
-  --sh-rail: 0 2px 8px -2px rgb(43 31 18 / 0.08), 0 0 0 1px var(--line);
-  --sh-drawer: -12px 0 36px -16px rgb(43 31 18 / 0.18), 0 0 0 1px var(--line);
+  /* Whisper-Light Crisp Elevation Shadows */
+  --sh-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 1px 1px rgb(15 23 42 / 0.02);
+  --sh-card-hover: 0 8px 20px -10px rgb(15 23 42 / 0.14), 0 2px 6px -2px rgb(15 23 42 / 0.05);
+  --sh-rail: 0 2px 10px -2px rgb(15 23 42 / 0.07), 0 0 0 1px var(--line);
+  --sh-drawer: -12px 0 36px -14px rgb(15 23 42 / 0.16), 0 0 0 1px var(--line);
 
   /* Typography */
-  --font-sans: "Geist", "Inter", system-ui, -apple-system, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: "Geist", "Inter", -apple-system, BlinkMacSystemFont, "HarmonyOS Sans SC", "PingFang SC", sans-serif;
+  --font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Radii & Motion */
-  --r-canvas: 22px;
-  --r-well: 14px;
-  --r-card: 10px;
+  --r-canvas: 20px;
+  --r-well: 16px;
+  --r-card: 12px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+[data-theme="dark"] {
+  --shell: #0b0d10;
+  --canvas: #13161b;
+  --card: #13161b;
+  --well: #1a1e25;
+  --well-hover: #222832;
+
+  --ink: #f1f5f9;
+  --ink-2: #94a3b8;
+  --quiet: #64748b;
+  --faint: #334155;
+  --line: rgb(255 255 255 / 0.08);
+  --line-strong: rgb(255 255 255 / 0.15);
+
+  --brand: #34d399;
+  --brand-hover: #4ade80;
+  --brand-wash: rgb(52 211 153 / 0.14);
+  --brand-ink: #6ee7b7;
+  --brand-fg: #052e1c;
 }
 ```
 
@@ -87,70 +111,91 @@ Build operational admin consoles and SaaS dashboards that feel like bespoke, cal
 
 ## 2. Core Layout & Component Patterns
 
+> **Tailwind CSS v4 Guardrail**: Always wrap custom component patterns (`.admin-shell`, `.icon-rail`, `.kpi`, etc.) inside `@layer components { ... }` so Tailwind responsive utility classes (`hidden lg:flex`) are never overridden by unlayered custom CSS.
+
 ### A. Floating Icon Rail + Top Pill Context Bar
 ```css
-.admin-shell {
-  min-height: 100dvh;
-  background: var(--shell);
-  display: grid;
-  grid-template-columns: 76px minmax(0, 1fr);
-  padding: 14px 16px 14px 10px;
-  gap: 10px;
-}
+@layer components {
+  .admin-shell {
+    min-height: 100dvh;
+    background: var(--shell);
+  }
+  .icon-rail { display: none; }
 
-.icon-rail {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
-  padding: 6px 0;
-}
+  @media (min-width: 1024px) {
+    .admin-shell {
+      display: grid;
+      grid-template-columns: 74px minmax(0, 1fr);
+      padding: 12px 16px 12px 10px;
+      gap: 10px;
+      align-items: start;
+    }
+    .icon-rail {
+      position: sticky;
+      top: 12px;
+      height: calc(100dvh - 24px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 0;
+    }
+  }
 
-.rail-pill {
-  background: var(--canvas);
-  border-radius: 999px;
-  padding: 6px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  box-shadow: var(--sh-rail);
-}
+  .rail-pill {
+    background: var(--canvas);
+    border-radius: 999px;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    box-shadow: var(--sh-rail);
+  }
 
-.rail-btn {
-  width: 40px;
-  height: 40px;
-  border-radius: 999px;
-  border: 0;
-  background: transparent;
-  color: var(--ink-2);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  transition: background .15s var(--ease), color .15s var(--ease);
-}
-.rail-btn.is-active { background: var(--brand-wash); color: var(--brand-ink); }
+  .rail-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    border: 0;
+    background: transparent;
+    color: var(--ink-2);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background .15s var(--ease), color .15s var(--ease);
+  }
+  .rail-btn.is-active { background: var(--brand-wash); color: var(--brand-ink); }
 
-.top-subnav {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.subnav-pill {
-  height: 34px;
-  padding: 0 14px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: transparent;
-  color: var(--ink-2);
-  font-size: 13.5px;
-  font-weight: 500;
-  cursor: pointer;
-}
-.subnav-pill[aria-current="page"] {
-  background: var(--canvas);
-  color: var(--ink);
-  border-color: var(--ink);
+  .workspace-topbar {
+    background: color-mix(in srgb, var(--canvas) 96%, transparent);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--sh-card);
+    backdrop-filter: blur(6px);
+  }
+
+  .top-subnav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .subnav-pill {
+    height: 32px;
+    padding: 0 13px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink-2);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .subnav-pill[aria-current="page"] {
+    background: var(--ink);
+    color: var(--canvas);
+    border-color: var(--ink);
+  }
 }
 ```
 
@@ -176,7 +221,7 @@ Build operational admin consoles and SaaS dashboards that feel like bespoke, cal
 }
 .seg button[aria-checked="true"] {
   background: var(--ink);
-  color: #fff;
+  color: var(--canvas);
 }
 /* Soft light variant for secondary toggles */
 .seg-soft button[aria-checked="true"] {
@@ -198,25 +243,27 @@ Build operational admin consoles and SaaS dashboards that feel like bespoke, cal
 }
 ```
 
-### C. Recessed KPI Strip & Data Table Discipline
+### C. Elevated Pure-White KPI Strip & Data Table Discipline
 ```css
 .kpis {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
+  gap: 12px;
 }
 .kpi {
-  background: var(--well);
+  background: var(--card);
+  border: 1px solid var(--line);
   border-radius: var(--r-well);
-  padding: 14px 16px;
+  box-shadow: var(--sh-card);
+  padding: 16px 18px;
   display: grid;
-  gap: 4px;
+  gap: 6px;
 }
-.kpi .label { color: var(--ink-2); font-size: 12px; font-weight: 500; }
+.kpi .label { color: var(--ink-2); font-size: 12.5px; font-weight: 500; }
 .kpi .val   { font-size: 26px; font-weight: 500; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 .kpi .meta  { color: var(--quiet); font-size: 11.5px; font-variant-numeric: tabular-nums; }
 
-/* High-craft Data Table */
+/* High-craft Data Table (sits inside a pure-white --card panel) */
 .data-table {
   width: 100%;
   border-collapse: collapse;
@@ -228,7 +275,7 @@ Build operational admin consoles and SaaS dashboards that feel like bespoke, cal
   font-weight: 500;
   letter-spacing: .02em;
   color: var(--quiet);
-  padding: 10px 14px;
+  padding: 11px 14px;
   border-bottom: 1px solid var(--line);
   white-space: nowrap;
 }
@@ -238,7 +285,7 @@ Build operational admin consoles and SaaS dashboards that feel like bespoke, cal
   color: var(--ink);
   vertical-align: middle;
 }
-.data-table tbody tr:hover { background: var(--well); }
+.data-table tbody tr:hover { background: var(--shell); }
 .data-table .num,
 .data-table .mono {
   font-family: var(--font-mono);
@@ -273,29 +320,31 @@ Build operational admin consoles and SaaS dashboards that feel like bespoke, cal
 }
 .item-card {
   background: var(--card);
+  border: 1px solid var(--line);
   border-radius: var(--r-card);
   padding: 12px 14px;
   box-shadow: var(--sh-card);
-  transition: box-shadow .15s var(--ease), transform .15s var(--ease);
+  transition: box-shadow .15s var(--ease), border-color .15s var(--ease);
 }
-.item-card:hover { box-shadow: var(--sh-card-hover); }
+.item-card:hover { border-color: var(--line-strong); box-shadow: var(--sh-card-hover); }
 ```
 
 ---
 
 ## 3. Operational UX Essentials
 
-1. **Slide-Over Inspector Drawer (Keep Context)**: Clicking a table row or delivery card opens a right-hand slide-over drawer (`--sh-drawer`, `440px–560px`) instead of navigating away and losing scroll/filter state.
-2. **Inline Toolbar Cohesion**: Put Search input + Type dropdown + Date-range pill + Primary CTA on one aligned row inside the top of the workspace canvas (`border-radius: 999px` or `10px` uniform heights `36px`).
-3. **Zero-Jitter Loading & Optimistic Actions**: Use subtle warm skeleton bars matching exact row heights, optimistic toggles for status changes, and non-blocking bottom-right toast confirmations.
-4. **Responsive Collapse**: Below `1024px`, convert the icon rail into a bottom tab bar or top hamburger drawer, stack KPI grids to `2×2`, and wrap wide tables in horizontal scroll containers with a sticky first column.
+1. **Slide-Over Inspector Drawer (Keep Context)**: Clicking a table row or delivery card opens a right-hand slide-over drawer (`--sh-drawer`, `440px–560px`) instead of navigating away and losing scroll/filter state. Drive the slide-in with a **single** GPU-composited transition (`will-change-transform`) — never layer a keyframe animation on top of a framework `Transition` on the same element.
+2. **Inline Toolbar Cohesion**: Put Search input + Type dropdown + Date-range pill + Primary CTA on one aligned row (`border-radius: 999px` or `10px`, uniform heights `36px`).
+3. **Zero-Jitter Loading & Optimistic Actions**: Use subtle skeleton bars matching exact row heights, optimistic toggles for status changes, and non-blocking bottom-right toast confirmations.
+4. **Responsive Collapse**: Below `1024px`, hide the icon rail cleanly (`display: none` inside `@layer components`) and switch to a top hamburger drawer + fixed bottom tab bar, stack KPI grids to `2×2`, and wrap wide tables in horizontal scroll containers.
 
 ## 4. Deep Typography, Motion & Engineering Reference
 > Read [references/engineering-and-motion.md](./references/engineering-and-motion.md) for the complete EN/ZH operational typography & `next/font` setup, sub-220ms workspace micro-motion & skeleton CSS, URL-synced inspector drawer & filter architecture, optimistic rollback patterns, and responsive breakpoints.
 
 ## 5. Verification Checklist
-- [ ] Clear 3-tier neutral contrast (`--shell` → `--canvas` → `--well` → `--card`) without ugly default borders on every element.
+- [ ] Crisp airy cloud canvas (`--shell: #f7f8fa`) with pure-white elevated cards (`--card: #ffffff`) — zero dingy grey KPI/chart blocks on white.
+- [ ] All custom CSS classes are wrapped in `@layer components` so Tailwind responsive utilities (`hidden lg:flex`) work reliably below `1024px`.
 - [ ] Every numeric metric, ID, timestamp, and currency column uses `font-variant-numeric: tabular-nums` (and right alignment in tables).
 - [ ] Status badges use low-saturation wash backgrounds + AA-contrast dark text (never glaring neon fills).
-- [ ] Row/card details open smoothly in a slide-over drawer or split view without breaking list filters.
+- [ ] Row/card details open smoothly in a slide-over drawer without breaking list filters, and URL deep links (`?item=...`) survive initial async data loads.
 - [ ] Empty states, hover states, focus-visible rings, and keyboard shortcuts (`/` or `Cmd+K` search, `Escape` to close drawers) all work cleanly.
