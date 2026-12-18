@@ -51,7 +51,8 @@ my-skills/
         └── references/
             ├── design-system-tokens.md
             ├── interactive-mockup-engine.md
-            └── section-patterns-and-copy.md
+            ├── section-patterns-and-copy.md
+            └── geo-seo-analytics-and-responsive.md
 ```
 
 ## License

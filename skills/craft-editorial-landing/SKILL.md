@@ -67,18 +67,24 @@ Build live simulated product interfaces inside a `container-type: inline-size` s
 
 > Read [references/interactive-mockup-engine.md](./references/interactive-mockup-engine.md) for the complete architecture, math formulas, and production-ready JS/CSS implementation patterns.
 
-### Phase 4: Performance, Asset & Accessibility Polish
+### Phase 4: Performance, Responsive, GEO/SEO & Privacy Polish
 Apply every production polish detail before finishing:
 - **Preload critical LCP media**: `<link rel="preload" as="image" fetchPriority="high">` for hero background and hero focal artwork; serve all raster art as optimized `.webp` with explicit `width` and `height`.
-- **Single SVG Sprite**: Inline one hidden `<svg>` symbol sprite (`#i-download`, `#i-check`, `#i-copy`, `#i-menu`, `#i-x`, etc.) and reference icons via `<use href="#i-...">` instead of bundling heavy icon JS packages.
+- **Unified Inline SVG Sprite**: Consolidate all UI icons and partner/ecosystem logos (`i-*` + `lg-*`) into one hidden `<svg>` symbol sprite referenced via `<use href="#...">` instead of bundling heavy icon JS packages.
 - **Off-screen render virtualization**: Apply `content-visibility: auto; contain-intrinsic-size: auto 900px;` to below-the-fold sections.
+- **5-Tier Responsive Degradation**: Intentionally simplify interaction models across `1279px / 1080px / 1023px / 767px / 359px` (disable horizontal flex-accordion auto-advance below `1280px`, support `env(safe-area-inset-top)`, prevent dismissible top-banner FOUC via `html[data-tb="off"]`).
+- **GEO & Programmatic SEO Readiness**: Ship an explicit AI-crawler-friendly `robots.txt`, a verifiable citation-grade `/llms.txt` (`Key facts` + `Short answers` with checked dates), `SoftwareApplication` / `BreadcrumbList` / `FAQPage` JSON-LD schemas, and optional high-intent `/vs/*`, `/alternatives/*`, `/models/*`, `/use/*` guide pages wrapped in the same `.guide` editorial design system.
+- **Zero-Cookie Delegated Analytics**: Proxy lightweight privacy analytics (e.g., Umami) on a first-party path (`/a/s.js`) with a single capturing click delegator and self-aborting scroll-depth tracker (`50%`, `90%`).
 - **Real accessibility**: Skip-to-content link, `:focus-visible` `3px` offset outline, `aria-live="polite"` announcements for interactive stages/carousels, `aria-expanded` / `aria-pressed` sync, and a global `@media (prefers-reduced-motion: reduce)` override plus JS static fallback.
+
+> Read [references/geo-seo-analytics-and-responsive.md](./references/geo-seo-analytics-and-responsive.md) for the exact `robots.txt`, `/llms.txt`, JSON-LD, 5-tier responsive rules, and privacy-first analytics delegation patterns.
 
 ### Phase 5: Verification Checklist
 Before presenting the finished site, verify every item:
 - [ ] Zero pure `#000000` text or harsh black box-shadows; warm canvas and tinted ink verified.
+- [ ] Intentional 4-role custom variable typography (`500` headings, intermediate `550/650` accents, `tabular-nums`, native mockup font isolation) — zero bare `system-ui` laziness.
 - [ ] Headlines use tight negative tracking, `clamp()` fluid sizing, and `text-wrap: balance`.
 - [ ] Hero / Use-Case mockup scales smoothly from `375px` mobile to `1440px+` desktop without clipping or `transform: scale()` blur.
 - [ ] Hovering or scrolling past any animated stage cleanly pauses its rAF clock; switching tabs or clicking items cancels in-flight async steps with zero race conditions.
 - [ ] Toggling `prefers-reduced-motion: reduce` disables animations and displays clean static resting frames in every demo.
-- [ ] Total custom JS stays lightweight (no unnecessary animation/UI frameworks added).
+- [ ] Total custom JS stays lightweight (no unnecessary animation/UI frameworks added), and `robots.txt`, `/llms.txt`, and JSON-LD schemas are valid.

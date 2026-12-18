@@ -235,10 +235,77 @@ function triggerPing(pingEl, pos) {
 }
 ```
 
-5. **Collision-Aware Confirmation Popover Positioning**
+5. **Collision-Aware Confirmation Popover & SVG 3-2-1 Countdown Ring (`.cd`)**
 When a sensitive step specifies `confirm: 'Send'`, measure target bounds vs `.win` bounds:
 - If the target button is narrow (`< 30%` of stage width) and there is room to its right (`target.right + 14 + popW < win.right - 6`), dock the popover horizontally to the right of the button.
 - Otherwise, clamp it horizontally above the `anchor` element (e.g., compose box) with `8px` stage edge padding.
 
-6. **Static Reduced-Motion Fallback (`renderRest`)**
-If `window.matchMedia('(prefers-reduced-motion: reduce)').matches` is true, do **not** run the async timer loop. Instead, synchronously apply steps `0..scene.rest`, teleport the virtual cursor (`transition: none`) to the last `to` target, and render any confirmation badge in its crisp resting state.
+Pair the popover with a smooth SVG radial countdown ring (`stroke-dasharray: 100`, rotated `-90deg`):
+```css
+.cd { flex: none; width: 2.3em; height: 2.3em; position: relative; }
+.cd svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.cd circle { fill: none; stroke-width: 3px; }
+.cd .trk { stroke: #f7e7c2; }
+.cd .bar { stroke: var(--hold); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 0; }
+.cd b { font: 600 .95em/1 var(--font-mono); position: absolute; inset: 0; display: grid; place-items: center; }
+```
+```js
+async function runCountdown(popoverEl, runId, waitFn) {
+  const bar = popoverEl.querySelector('.cd .bar');
+  const num = popoverEl.querySelector('.cd-n');
+  for (let sec = 3; sec >= 1; sec--) {
+    num.textContent = String(sec);
+    bar.style.transition = 'none';
+    bar.style.strokeDashoffset = String(100 - (sec / 3) * 100);
+    requestAnimationFrame(() => {
+      bar.style.transition = 'stroke-dashoffset 1s linear';
+      bar.style.strokeDashoffset = String(100 - ((sec - 1) / 3) * 100);
+    });
+    await waitFn(1000, runId);
+  }
+}
+```
+
+6. **Hand-Drawn SVG Callout Circle + Arrow via Ramanujan's Ellipse Perimeter Formula (`.ff-ink`)**
+For "Guide / Explain" product modes, dynamically circle any target UI control and draw a curved pointer arrow from a floating tooltip — without hardcoding coordinates or SVG lengths:
+```js
+function drawCalloutAnnotation(stageEl, inkSvgEl, labelEl, targetEl, knobEl) {
+  const sr = stageEl.getBoundingClientRect();
+  const tr = targetEl.getBoundingClientRect();
+  const cx = tr.left - sr.left + tr.width / 2;
+  const cy = tr.top - sr.top + tr.height / 2;
+  const rx = tr.width / 2 + Math.max(9, 0.016 * sr.width);
+  const ry = Math.max(0.4 * tr.height, 12);
+
+  inkSvgEl.setAttribute('viewBox', `0 0 ${sr.width.toFixed(0)} ${sr.height.toFixed(0)}`);
+  const ellipse = inkSvgEl.querySelector('ellipse');
+  ellipse.setAttribute('cx', cx.toFixed(1));
+  ellipse.setAttribute('cy', cy.toFixed(1));
+  ellipse.setAttribute('rx', rx.toFixed(1));
+  ellipse.setAttribute('ry', ry.toFixed(1));
+
+  // Ramanujan's ellipse perimeter approximation sets exact stroke-dasharray length
+  const perimeter = Math.PI * (3 * (rx + ry) - Math.sqrt((3 * rx + ry) * (rx + 3 * ry)));
+  inkSvgEl.style.setProperty('--len', perimeter.toFixed(0));
+
+  // Draw quadratic Bézier arrow from label up to the circled control
+  const kr = knobEl.getBoundingClientRect();
+  const tipX = kr.left - sr.left + kr.width / 2 - 3;
+  const tipY = cy + Math.min(ry, kr.height) - 1;
+  const startX = parseFloat(labelEl.style.left) + 10;
+  const startY = parseFloat(labelEl.style.top) - 3;
+  inkSvgEl.querySelector('path').setAttribute(
+    'd',
+    `M${startX.toFixed(1)} ${startY.toFixed(1)} Q ${(startX - 8).toFixed(1)} ${((startY + tipY) / 2).toFixed(1)} ${tipX.toFixed(1)} ${tipY.toFixed(1)} ` +
+    `M${(tipX - 5).toFixed(1)} ${(tipY + 6).toFixed(1)} L${tipX.toFixed(1)} ${tipY.toFixed(1)} L${(tipX + 5).toFixed(1)} ${(tipY + 6).toFixed(1)}`
+  );
+  inkSvgEl.classList.add('on');
+}
+```
+```css
+.ff-ink ellipse, .ff-ink path { fill: none; stroke: var(--accent); stroke-width: 2.5px; stroke-linecap: round; stroke-linejoin: round; }
+.ff-ink.on ellipse { stroke-dasharray: var(--len, 400); stroke-dashoffset: var(--len, 400); animation: draw .6s var(--ease-out) forwards; }
+```
+
+7. **Static Reduced-Motion Fallback (`renderRest`)**
+If `window.matchMedia('(prefers-reduced-motion: reduce)').matches` is true, do **not** run the async timer loop. Instead, synchronously apply steps `0..scene.rest`, teleport the virtual cursor (`transition: none`) to the last `to` target, and render any confirmation badge or SVG callout in its crisp resting state.

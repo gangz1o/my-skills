@@ -240,9 +240,58 @@ Zero height measurement, zero `max-height` hacks:
 
 ---
 
-## 5. Bookend Closure: Final CTA + Dark Squircle Footer
+## 5. Pure-CSS Editorial Benchmark Bar Chart (`.chart-plot`)
 
-Re-use the Hero's sky/atmosphere visual in `.fs-cta` to signal completion, then ground the bottom of the page with a high-contrast deep-ink rounded card:
+Avoid pulling in Recharts/Chart.js just to show a 3–5 row comparison chart. Build a crisp editorial horizontal bar chart in ~20 lines of CSS Grid with dashed vertical gridlines and `tabular-nums`:
+
+```css
+.chart {
+  background: var(--surface);
+  border-radius: var(--r-lg);
+  box-shadow: 0 0 0 1px var(--line), var(--sh-lg);
+  padding: 26px 28px 22px;
+}
+.chart-plot {
+  --nw: 112px;
+  display: grid;
+  gap: 14px;
+  margin-top: 22px;
+  position: relative;
+}
+/* Background dashed guide lines aligned strictly with bar tracks */
+.chart-grid {
+  position: absolute;
+  top: 0;
+  bottom: 26px;
+  left: calc(var(--nw) + 14px);
+  right: 64px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.chart-grid i { border-left: 1px dashed var(--line-strong); width: 0; }
+
+.crow {
+  display: grid;
+  grid-template-columns: var(--nw) minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  position: relative;
+}
+.chart-axis {
+  height: 16px;
+  margin: 2px 64px 0 calc(var(--nw) + 14px);
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+```
+
+---
+
+## 6. Bookend Closure: Final CTA + Dark Squircle Footer
+
+Re-use the Hero's sky/atmosphere visual in `.fs-cta` to signal completion, layer frosted glass install cards (`.inst-card`: `background: #ffffffd1; backdrop-filter: blur(10px); border: 1px solid #ffffffe6; border-radius: 20px`) directly over the sky, then ground the bottom of the page with a high-contrast deep-ink rounded card:
 
 ```css
 .foot-card {
@@ -257,10 +306,11 @@ Re-use the Hero's sky/atmosphere visual in `.fs-cta` to signal completion, then 
 
 ---
 
-## 6. Copywriting & Asset Craft Rules
+## 7. Copywriting & Unified SVG Sprite Rules
 
 1. **Punchy, verb-first headlines** (3–8 words): *"Talk. It clicks."*, *"Always know what it's doing"*, *"Built in the open"*, *"Questions, answered"*.
 2. **Concrete over abstract**: Replace *"Autonomous multi-modal workflow orchestration"* with *"Say what you want and it clicks, types and scrolls in your apps."*
-3. **Human elevation section**: Dedicate one showcase section with authentic photography and editorial-serif pull quotes showing *who* benefits in real life — this separates memorable brands from generic developer tools.
-4. **Single inline SVG sprite**: Place all UI icons (`1.8px` stroke, `linecap: round`, `linejoin: round`) in one `<svg hidden>` sprite and render them via `<svg class="i" aria-hidden="true"><use href="#i-name" /></svg>` to keep HTML/JS payloads tiny and consistent.
-5. **Preload & WebP discipline**: Convert all hero/mascot/card imagery to `.webp`, specify explicit `width`/`height` to guarantee zero CLS, and preload LCP assets with `fetchPriority="high"`.
+3. **Radical honesty builds instant luxury trust**: Explicitly state what your product does *not* do, date-stamp competitor pricing checks, and include fair *"Pick Competitor if..."* verdicts.
+4. **Human elevation section**: Dedicate one showcase section with authentic photography and editorial-serif pull quotes showing *who* benefits in real life — this separates memorable brands from generic developer tools.
+5. **Single unified inline SVG sprite (UI icons + partner logos)**: Consolidate **every** UI icon (`1.8px` stroke, `linecap: round`, `linejoin: round`) **and** partner/ecosystem brand logo (`lg-*` symbols) into one `<svg hidden>` sprite rendered via `<svg class="i" aria-hidden="true"><use href="#i-name" /></svg>` — zero icon-library JS bundle overhead and zero extra network requests.
+6. **Preload & WebP discipline**: Convert all hero/mascot/card imagery to `.webp`, specify explicit `width`/`height` to guarantee zero CLS, and preload LCP assets with `fetchPriority="high"`.
