@@ -1,12 +1,14 @@
 ---
 name: craft-admin-workspace
 description: >-
-  Build calm, Apple/Linear-grade admin dashboards, operational portals, and B2B SaaS workspaces
-  (distilled from AYTalent, Irth Studio, and AY Inbox). Eliminates generic heavy-bordered admin
-  templates and muddy grey boxes using airy cloud-canvas + pure-white elevated cards, floating icon
-  rails, pill sub-navigation, low-saturation 6-hue semantic badges, tabular-nums tables/KPIs, and
-  accessible kanban/swimlanes. Use when building admin consoles, back-office dashboards, CRM/ops
-  portals, or multi-tenant panels.
+  Calm, Apple/Linear-grade operational admin dashboard, back-office console, and B2B client
+  portal (airy cloud-canvas + pure-white elevated cards, floating 56px icon rail + pill sub-nav,
+  6-hue low-saturation semantic badges, tabular-nums tables/KPIs, URL-synced slide-over inspector
+  drawer, accessible swimlanes/kanban — distilled from AYTalent, Irth Studio & AY Inbox).
+  Auto-use whenever building or redesigning admin consoles, management backends, CRM/ops portals,
+  approval/ticketing systems, or multi-tenant SaaS dashboards. For 3-pane AI content generators
+  or AI document-parsing studios, use ai-studio-workbench instead; for marketing sites, use one
+  of the landing-page skills.
 ---
 
 # Craft Admin Workspace

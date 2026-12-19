@@ -1,10 +1,12 @@
 ---
 name: swiss-authority-agency
 description: >-
-  Build high-contrast, Swiss-internationalist authority landing pages designed for high-ticket B2B
-  services, GEO/SEO platforms, and conversion-focused technical agencies (distilled from ayrank.com).
-  Features razor-sharp black/white/stone hierarchy, a single Swiss vermilion accent (#ed0d00),
-  rising hero proof cards, AI-citation pulse animations, and a week-by-week conversion funnel.
+  High-contrast Swiss-internationalist authority landing page built for high-ticket conversion
+  (95% black/white/stone monochrome + 5% Swiss vermilion #ed0d00, Plus Jakarta Sans + Inter,
+  rising hero proof cards, AI-citation pulse animations, week-by-week delivery roadmap —
+  distilled from ayrank.com). Auto-use when building websites for B2B agencies, consultancies,
+  studios, GEO/SEO/growth services, or executive enterprise offers where authority and conversion
+  funnel proof matter most. Do not use for software product sandboxes (use tactile-playable-saas).
 ---
 
 # Swiss Authority & B2B Conversion Landing Page

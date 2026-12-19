@@ -1,10 +1,12 @@
 # my-skills
 
-Personal collection of high-craft AI agent skills — distilled from real production design systems and zero-bloat frontend architectures (compatible with `npx skills`, Antigravity, Claude Code, Cursor, Codex).
+Personal collection of high-craft UI & frontend engineering skills — distilled from real production design systems, zero-bloat interactive engines, and modern admin workspaces. Compatible with `npx skills` (**Antigravity**, **Claude Code**, **Cursor**, **Codex**, etc.).
+
+---
 
 ## Quick Install
 
-Install **all 7 skills** (5 landing-page archetypes + 2 admin/workspace architectures) globally on any machine:
+Install **all 7 skills** globally on any machine:
 
 ```bash
 npx skills add gangz1o/my-skills -g
@@ -13,22 +15,16 @@ npx skills add gangz1o/my-skills -g
 Install a specific skill globally:
 
 ```bash
-# Landing Pages
+# Marketing Websites (5 archetypes)
 npx skills add gangz1o/my-skills --skill craft-editorial-landing -g
 npx skills add gangz1o/my-skills --skill tactile-playable-saas -g
 npx skills add gangz1o/my-skills --skill playful-sticker-editorial -g
 npx skills add gangz1o/my-skills --skill botanical-dev-saas -g
 npx skills add gangz1o/my-skills --skill swiss-authority-agency -g
 
-# Admin Dashboards & AI Workbenches
+# Admin Dashboards & AI Workbenches (2 archetypes)
 npx skills add gangz1o/my-skills --skill craft-admin-workspace -g
 npx skills add gangz1o/my-skills --skill ai-studio-workbench -g
-```
-
-List available skills without installing:
-
-```bash
-npx skills add gangz1o/my-skills --list
 ```
 
 ### Antigravity Direct Global Sync (No Node Required)
@@ -40,22 +36,93 @@ git clone --depth 1 https://github.com/gangz1o/my-skills.git /tmp/my-skills && \
   rm -rf /tmp/my-skills
 ```
 
-## 1. Marketing Website Skill Matrix (5 Archetypes)
+---
 
-| Skill | Visual Archetype | Palette & Fonts | Signature Engineering | Best For |
-| :--- | :--- | :--- | :--- | :--- |
-| **[`craft-editorial-landing`](./skills/craft-editorial-landing/SKILL.md)** | Warm-Paper Sky Editorial *(freefall.run)* | `#fcfbf8` paper, `#071a31` deep navy ink, `#ff6233` orange · `Geist` + `Newsreader` + `Geist Mono` | `cqw+em` simulated macOS stage, Bézier dotted trails, Ramanujan SVG callouts, `@supports (corner-shape: squircle)`, blueprint registration dots, GEO `/llms.txt` | Desktop/Mac apps, open-source AI tools, consumer tech |
-| **[`tactile-playable-saas`](./skills/tactile-playable-saas/SKILL.md)** | Cursor-Restrained Playable Sandbox *(ayinbox.com)* | `#f8f6f2` stone paper, `#1b1915` espresso ink, `#ef5a24` ember · `Geist` + `Geist Mono` | Live playable hero mini-app with instant autopilot→human takeover, flat→floating glass pill nav, dotted-paper agent bar, accessible drag+arrow-key Kanban | B2B SaaS, email/CRM, workflow & productivity apps |
-| **[`playful-sticker-editorial`](./skills/playful-sticker-editorial/SKILL.md)** | Pastel Sticker-Zine & Spring Physics *(aylistcle.com)* | `#dce6fb` / `#f1eafb` / `#fbf7cf` / `#f8dccb` pastels, `#2449f0` cobalt · `Archivo` + `Figtree` | Pure-CSS `atan2(100cqw, dw*1px)` + `tan()` unitless scaling, tilted `--rot` sticker stack, overshoot `--spring` easing, split-character blur-rise headlines | Creator tools, growth apps, modern consumer web brands |
-| **[`botanical-dev-saas`](./skills/botanical-dev-saas/SKILL.md)** | Forest-Ink & Mint Technical SaaS *(ayhire.com)* | `#13261b` forest ink, `#eaf8ef` / `#d9f1e2` mint, `#15834d` emerald · `Plus Jakarta Sans` + `Inter` + `Geist Mono` | Pure-CSS `@property` timeline clocks, 2-layer cross-fading mega-menu, seamless vertical live signal feed, dual *"For agents / For engineers"* tracks | Dev tools, AI recruiting/code platforms, API & MCP infra |
-| **[`swiss-authority-agency`](./skills/swiss-authority-agency/SKILL.md)** | Swiss Vermilion High-Contrast Authority *(ayrank.com)* | 95% `#fff`/`#f5f5f4`/`#000` monochrome + 5% `#ed0d00` Swiss red · `Plus Jakarta Sans` + `Inter` + Mono | `cq-travel` + `cq-cited` citation highlight pulse, `hero-card-rise`, binary paradigm contrast, week-by-week delivery roadmap & 10-point tactical grid | High-ticket B2B agencies, GEO/SEO platforms, enterprise services |
+## Which Skill Fits Which Scenario? (Decision Router)
 
-## 2. Admin Dashboard & SaaS Workbench Matrix (2 Archetypes)
+Every skill in this repo has **mutually exclusive trigger criteria** baked directly into its `SKILL.md` YAML `description`, so AI agents automatically pick the right one without you naming it manually.
 
-| Skill | Visual Archetype | Layout & Elevation | Signature Patterns | Best For |
-| :--- | :--- | :--- | :--- | :--- |
-| **[`craft-admin-workspace`](./skills/craft-admin-workspace/SKILL.md)** | Calm Nested-Canvas Admin & Portal *(AYTalent / Irth Studio / AY Inbox)* | 3-tier neutral nesting (`#f3f2ee` shell → `#fff` rounded canvas → `#f6f5f1` recessed wells), zero heavy borders | Detached `56px` floating icon rail + top pill sub-nav, inline status summaries, 6-hue low-saturation semantic pills, `tabular-nums` tables, slide-over inspector drawer, `:empty::before` swimlanes | Back-office consoles, CRM, multi-tenant admin panels, ops & client portals |
-| **[`ai-studio-workbench`](./skills/ai-studio-workbench/SKILL.md)** | 3-Pane AI Creator & Guided Workbench *(ViralBrain SaaS / Ordrix AI)* | Independent-scroll 3-pane studio (quiet sidebar + numbered config + live WYSIWYG preview) | `Build` vs `Chat` toggle, `01`/`02` numbered step sections, `3×3` visual source card picker, `v1/N` version + telemetry bar, AI boost micro-cards, frosted floating action dock, dual-path AI-vs-manual onboarding | AI generators, copilot studios, invoice/doc AI parsers, complex config SaaS |
+```text
+What are you building?
+│
+├── 🌐 Public Marketing Website / Landing Page
+│   ├── Desktop / Mac app, open-source tool, or Apple-editorial product showcase
+│   │     └── ▶ craft-editorial-landing          (Default choice for polished product sites)
+│   ├── B2B SaaS / CRM / email / workflow tool with a live "try it in the hero" mini-app
+│   │     └── ▶ tactile-playable-saas            (Cursor-restraint warm paper + playable sandbox)
+│   ├── Developer tool, API / MCP platform, code analysis, or technical recruiting SaaS
+│   │     └── ▶ botanical-dev-saas               (Forest-green ink + mint surfaces + Agent/Dev tracks)
+│   ├── Consumer web app, creator/social growth tool, or playful modern brand
+│   │     └── ▶ playful-sticker-editorial        (Pastel blocks + tilted stickers + spring physics)
+│   └── High-ticket B2B agency, consultancy, studio, or GEO/SEO authority funnel
+│         └── ▶ swiss-authority-agency           (95% monochrome + 5% Swiss red #ed0d00)
+│
+└── 🖥️ Logged-In Web App / Admin Backend / Workspace
+    ├── CRUD tables, ops console, CRM, approval/delivery portal, or multi-tenant admin
+    │     └── ▶ craft-admin-workspace            (3-tier nested neutral canvas + floating icon rail)
+    └── AI content/code generator, copilot studio, PDF/invoice AI parser, or guided wizard
+          └── ▶ ai-studio-workbench              (3-pane studio + 3×3 picker + live preview + dock)
+```
+
+---
+
+## Detailed Scenario & Prompt Guide
+
+### Part A — Marketing Websites (5 Archetypes)
+
+| Skill | Best Scenarios | Do NOT Use For | Example Natural Prompt (Auto-Triggers) |
+| :--- | :--- | :--- | :--- |
+| **[`craft-editorial-landing`](./skills/craft-editorial-landing/SKILL.md)** | Mac/desktop apps, open-source AI tools, hardware/consumer tech, any product needing an Apple-editorial homepage, live simulated OS demo, or GEO `/llms.txt` | Logged-in admin dashboards; playful cartoon brands | *"Build an editorial-grade official website for my macOS app with a live simulated desktop demo and clean light typography."* |
+| **[`tactile-playable-saas`](./skills/tactile-playable-saas/SKILL.md)** | B2B SaaS, email/inbox, CRM, scheduling, or workflow tools where visitors should **play with a real mini-app** inside the Hero before signing up | Back-office CRUD panels; heavy agency sales funnels | *"Design a Cursor-style restrained B2B SaaS landing page with an interactive inbox/workflow sandbox users can actually click in the hero."* |
+| **[`botanical-dev-saas`](./skills/botanical-dev-saas/SKILL.md)** | Dev tools, AI coding/recruiting tools, CLI/MCP/API infra that want a crisp, trustworthy light aesthetic (forest ink + mint) instead of cliché dark purple | Consumer lifestyle apps; playful creator platforms | *"Build a fresh, light-mode developer tool homepage with MCP/CLI agent integration docs and a live activity signal feed."* |
+| **[`playful-sticker-editorial`](./skills/playful-sticker-editorial/SKILL.md)** | Creator economy tools, social growth platforms, consumer apps, modern brands wanting energetic pastel blocks, tilted sticker cards, and spring overshoot motion | Serious enterprise/financial consulting; dev CLIs | *"Create a playful, colorful editorial landing page with pastel sections, tilted sticker cards, and punchy spring animations."* |
+| **[`swiss-authority-agency`](./skills/swiss-authority-agency/SKILL.md)** | High-ticket B2B agencies, GEO/SEO services, consultancies, studios needing stark executive authority, citation proof pulses, and week-by-week conversion funnels | Interactive SaaS product playgrounds | *"Build a high-contrast Swiss-style B2B agency website in monochrome + red with proof metrics and a week-by-week delivery roadmap."* |
+
+### Part B — Admin Dashboards & AI Workbenches (2 Archetypes)
+
+| Skill | Best Scenarios | Do NOT Use For | Example Natural Prompt (Auto-Triggers) |
+| :--- | :--- | :--- | :--- |
+| **[`craft-admin-workspace`](./skills/craft-admin-workspace/SKILL.md)** | Admin backends, multi-tenant consoles, CRM/ops portals, ticketing/delivery approvals, KPI + table + kanban/swimlane dashboards (anti-bloated-Ant-Design) | Public marketing sites; 3-pane AI content creation studios | *"Redesign our admin dashboard to feel calm and Linear/Apple-grade — floating icon rail, clean tables with tabular numbers, and a slide-over detail drawer."* |
+| **[`ai-studio-workbench`](./skills/ai-studio-workbench/SKILL.md)** | AI writing/design/code studios, copilot consoles, invoice/PDF/receipt AI extraction apps, complex multi-step creation SaaS | Simple CRUD tables or static marketing homepages | *"Build a 3-pane AI creator studio with Build/Chat switch, numbered config steps, 3×3 source picker, live preview with version history, and a floating action dock."* |
+
+### Multi-Skill Combinations (Full Product Suites)
+
+You can combine a **Landing Page Skill** + an **Admin/Workbench Skill** in the same product:
+- **Desktop/Mac App + License/Admin Backend**: `craft-editorial-landing` (marketing site) + `craft-admin-workspace` (admin console)
+- **AI Creator SaaS**: `playful-sticker-editorial` or `tactile-playable-saas` (landing page) + `ai-studio-workbench` (logged-in app)
+- **Developer/MCP Platform**: `botanical-dev-saas` (landing page) + `craft-admin-workspace` (developer console)
+
+---
+
+## How Automatic Agent Invocation Works
+
+### 1. Out-of-the-Box Auto-Discovery (No Extra Config Needed)
+When installed via `npx skills add gangz1o/my-skills -g` (or synced into `~/.gemini/config/skills/`), agents using the Agent Skills standard (**Antigravity, Claude Code, Cursor, Codex**) automatically inject every skill's `name` and `description` into their system skill registry. Each `SKILL.md` in this repo is tuned with **explicit positive triggers + negative disambiguation** so the agent selects the exact right skill on its own.
+
+### 2. Optional: Stronger Global Routing Rule (`AGENTS.md` / `GEMINI.md`)
+If you want even stricter automatic routing in your workspace or global `GEMINI.md` / `AGENTS.md`, paste this compact routing block:
+
+```markdown
+## UI & Frontend Skill Routing
+Whenever designing or building a web UI, automatically select and follow the matching installed skill:
+- Desktop/Mac app, open-source tool, or default editorial landing page → `craft-editorial-landing`
+- B2B SaaS landing page with a live playable hero mini-app → `tactile-playable-saas`
+- Developer tool, CLI/MCP/API, or technical recruiting landing page → `botanical-dev-saas`
+- Consumer/creator web app wanting pastel sticker editorial style → `playful-sticker-editorial`
+- High-ticket B2B agency, consultancy, or GEO/SEO conversion site → `swiss-authority-agency`
+- Admin backend, ops console, CRM, or multi-tenant dashboard → `craft-admin-workspace`
+- 3-pane AI creator studio, copilot workbench, or AI doc/invoice parser → `ai-studio-workbench`
+```
+
+---
+
+## Design & Engineering Depth Included in Every Skill
+
+Every skill includes both a concise `SKILL.md` playbook **and** deep `references/` engineering manuals covering:
+- **Bespoke Design Tokens**: Warm/tinted inks (never pure `#000`), domain-tuned palettes, multi-layer tinted shadows, progressive modern CSS (`squircle`, `cqw`, `atan2/tan`, `@property`).
+- **Typography Architecture**: Intentional multi-role variable fonts (`Geist`, `Newsreader`, `Archivo`, `Figtree`, `Plus Jakarta Sans`, `Geist Mono`), bilingual EN/ZH pairings, intermediate weights (`500/550/650`), `tabular-nums`, and Zero-CLS `next/font` loading.
+- **Motion & Interactive State Machines**: Full GPU-composited `@keyframes`, pause-aware rAF clocks, autopilot→human takeover, accessible keyboard/focus management, and `prefers-reduced-motion` fallbacks.
+- **Production Engineering**: Zero-bloat directory architecture, Server/Client Island boundaries, URL-synced filter state, responsive degradation breakpoints, and GEO/SEO (`/llms.txt` + JSON-LD).
 
 ## Repository Structure
 

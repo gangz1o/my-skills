@@ -1,12 +1,13 @@
 ---
 name: ai-studio-workbench
 description: >-
-  Build approachable, high-craft AI creation studios, document/data ingestion workbenches, and
-  guided multi-step SaaS dashboards (distilled from ViralBrain SaaS and Ordrix AI). Features a
-  3-pane studio layout (quiet sidebar + numbered collapsible config with 3x3 card picker + live
-  WYSIWYG preview pane), floating multi-action pill dock, AI boost micro-cards, and dual-path
-  AI-vs-manual onboarding flows. Use when building AI generators, copilot workspaces, invoice/doc
-  parsers, or complex creator/agent consoles.
+  Approachable, high-craft AI creation studio, document/data ingestion workbench, and guided
+  multi-step SaaS app (independent-scroll 3-pane studio: quiet sidebar + Build/Chat toggle +
+  numbered 01/02 steps + 3x3 card picker + live WYSIWYG preview pane with v1/N version stack,
+  AI boost micro-cards, frosted floating action dock, and dual-path AI-vs-manual onboarding —
+  distilled from ViralBrain SaaS & Ordrix AI). Auto-use when building AI content/code generators,
+  copilot studios, invoice/PDF/document AI parsers, or complex multi-step creator/agent consoles.
+  For traditional CRUD tables, ops portals, and admin dashboards, use craft-admin-workspace instead.
 ---
 
 # AI Studio Workbench & Guided SaaS Console

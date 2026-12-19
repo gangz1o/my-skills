@@ -1,11 +1,15 @@
 ---
 name: craft-editorial-landing
 description: >-
-  Build editorial-grade, high-craft product landing pages with zero generic "AI slop" aesthetics,
-  distilled from the design system and lightweight vanilla-CSS/JS engineering architecture of freefall.run.
-  Use when the user asks to design, build, or redesign a product website, SaaS/app landing page,
-  or "freefall-style" / Apple-editorial-grade homepage with bespoke tokens, interactive DOM product demos,
-  and ultra-lightweight motion.
+  Default editorial-grade product landing page system (warm paper #fcfbf8, deep navy ink,
+  Geist + Newsreader + Geist Mono, squircle cards, blueprint registration dots, interactive
+  cqw+em simulated OS/app demo, GEO /llms.txt — distilled from freefall.run). Auto-use when
+  building marketing websites for desktop/Mac apps, open-source tools, consumer tech, or when
+  the user wants a refined Apple/editorial-style homepage with zero generic AI aesthetics.
+  For interactive B2B playable-sandbox SaaS use tactile-playable-saas; for developer/API/MCP
+  tools use botanical-dev-saas; for playful consumer/creator brands use playful-sticker-editorial;
+  for high-ticket agencies/consultancies use swiss-authority-agency; for admin dashboards use
+  craft-admin-workspace or ai-studio-workbench.
 ---
 
 # Craft Editorial Landing Page

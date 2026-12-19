@@ -1,11 +1,13 @@
 ---
 name: botanical-dev-saas
 description: >-
-  Build fresh, high-trust developer tool and technical SaaS landing pages using a deep forest-green
-  ink and mint-paper palette instead of generic dark-mode neon (distilled from ayhire.com). Features
-  CSS @property timeline clocks, cross-fading mega-menus, vertical live signal feeds, and dual
-  "For agents / For engineers" audience tracks. Use for dev tools, AI recruiting/code analysis,
-  API/MCP platforms, and technical B2B products.
+  Fresh, high-trust developer tool and technical SaaS landing page using deep forest-green ink
+  and mint-paper surfaces instead of generic dark-mode neon (Plus Jakarta Sans + Inter + Geist
+  Mono, CSS @property timeline clocks, cross-fading mega-menus, live vertical signal feeds,
+  dual "For agents / For engineers" tracks — distilled from ayhire.com). Auto-use when building
+  websites for dev tools, AI coding/recruiting/code-analysis platforms, CLI/MCP/API infrastructure,
+  or technical B2B products. Do not use for consumer desktop apps (use craft-editorial-landing)
+  or high-ticket agencies (use swiss-authority-agency).
 ---
 
 # Botanical Developer SaaS Landing Page

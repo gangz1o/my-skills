@@ -1,10 +1,12 @@
 ---
 name: playful-sticker-editorial
 description: >-
-  Build vibrant, playful editorial landing pages with pastel card blocks, slightly tilted sticker
-  layouts, spring overshoot physics, split-character headlines, and pure-CSS atan2/tan proportional
-  motion stages (distilled from aylistcle.com). Use for consumer web apps, creator tools, growth
-  platforms, and modern brands that want joyful personality without looking childish or generic.
+  Vibrant, playful editorial landing page with pastel card blocks, tilted sticker layouts,
+  spring overshoot physics, split-character headlines, and pure-CSS atan2/tan proportional
+  motion stages (Archivo + Figtree — distilled from aylistcle.com). Auto-use when building
+  landing pages for creator tools, social/growth platforms, consumer web apps, or modern brands
+  seeking joyful, colorful personality without looking childish. Do not use for serious enterprise
+  agencies (use swiss-authority-agency) or technical developer tools (use botanical-dev-saas).
 ---
 
 # Playful Sticker-Editorial Landing Page

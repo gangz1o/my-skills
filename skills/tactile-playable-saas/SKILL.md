@@ -1,10 +1,13 @@
 ---
 name: tactile-playable-saas
 description: >-
-  Build ultra-restrained, warm-paper SaaS landing pages centered on a real, interactive "playable"
-  in-browser product sandbox (distilled from ayinbox.com — blending Cursor-style tactile restraint
-  with agent-first workflows). Use when building B2B SaaS, email/CRM, workflow, or productivity
-  websites where visitors should be able to try a working mini-app directly in the hero.
+  Ultra-restrained warm stone-paper B2B SaaS landing page centered on a real, interactive
+  "playable" in-browser mini-app sandbox (autopilot demo with instant human takeover, flat-to-pill
+  glass nav, dotted-paper agent bar, keyboard Kanban — distilled from ayinbox.com & Cursor
+  restraint). Auto-use when building marketing sites for B2B SaaS, email/CRM, workflow,
+  or productivity tools where visitors should interact with a live product sandbox in the hero.
+  Do not use for back-office admin panels themselves (use craft-admin-workspace) or playful
+  consumer brands (use playful-sticker-editorial).
 ---
 
 # Tactile Playable SaaS Landing Page
